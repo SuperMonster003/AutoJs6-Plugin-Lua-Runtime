@@ -48,6 +48,39 @@ PLACEHOLDER_MARKERS = (
     "TRANSLATION_PENDING",
     "MACHINE_TRANSLATION_PLACEHOLDER",
 )
+# The plugin-center instruction (app/src/main/res/raw*/plugin_instruction.md) is rendered from
+# .readme/template_plugin_instruction.md with the instruction_* keys only
+# (D:/idea-projects/AUTOJS6_PLUGIN_INSTRUCTION_AGENTS.md).
+ANDROID_INSTRUCTION_DIRECTORIES = {
+    "zh-Hans": "raw-zh",
+    "zh-Hant-HK": "raw-zh-rHK",
+    "zh-Hant-TW": "raw-zh-rTW",
+    "en": "raw-en",
+    "fr": "raw-fr",
+    "es": "raw-es",
+    "ja": "raw-ja",
+    "ko": "raw-ko",
+    "ru": "raw-ru",
+    "ar": "raw-ar",
+}
+ANDROID_INSTRUCTION_DEFAULT_LANGUAGE = "en"
+
+# Plugin-center instruction copy lives in its own keys and never borrows README fields.
+INSTRUCTION_KEY_PREFIX = "instruction_"
+INSTRUCTION_LIST_KEYS = [
+    "instruction_start_steps",
+    "instruction_features",
+    "instruction_script_notes",
+    "instruction_requirements",
+]
+INSTRUCTION_FAQ_KEY = "instruction_faq"
+INSTRUCTION_REQUIRED_KEYS = [
+    "instruction_p_what",
+    "instruction_h3_start",
+    "instruction_start_steps",
+    "instruction_h3_requirements",
+    "instruction_requirements",
+]
 
 
 class MarkdownGenerationError(RuntimeError):
@@ -116,6 +149,11 @@ def bullet_list(value: object) -> str:
     return "\n".join(f"- {item}" for item in value)
 
 
+def numbered_list(value: object) -> str:
+    require(isinstance(value, list) and all(isinstance(item, str) for item in value), "Invalid list")
+    return "\n".join(f"{index}. {item}" for index, item in enumerate(value, start=1))
+
+
 def markdown_link(label: str, url: str) -> str:
     return f"[{label}]({url})"
 
@@ -166,6 +204,33 @@ def validate_collection_shapes(items: dict[str, dict[str, object]], kind: str) -
                     f"{kind} list length mismatch for {code}.{key}: "
                     f"expected={len(base_value)}, got={len(value)}",
                 )
+
+
+def validate_instruction_language(code: str, content: dict[str, object]) -> None:
+    for key in INSTRUCTION_REQUIRED_KEYS:
+        require(key in content, f"Instruction language {code!r} is missing {key!r}")
+    for key, value in content.items():
+        if not key.startswith(INSTRUCTION_KEY_PREFIX):
+            continue
+        if key in INSTRUCTION_LIST_KEYS:
+            require(isinstance(value, list) and value, f"Instruction {code!r} field {key!r} must be a non-empty list")
+            for item in value:
+                require(isinstance(item, str) and item, f"Instruction {code!r} field {key!r} must contain non-empty strings only")
+        elif key == INSTRUCTION_FAQ_KEY:
+            require(isinstance(value, list) and value, f"Instruction {code!r} field {key!r} must be a non-empty list")
+            for index, item in enumerate(value):
+                require(
+                    isinstance(item, dict) and set(item) == {"q", "a"} and all(isinstance(text, str) and text for text in item.values()),
+                    f"Instruction {code!r} {key}[{index}] must be an object with non-empty 'q' and 'a'",
+                )
+        else:
+            require(isinstance(value, str) and value, f"Instruction {code!r} field {key!r} must be non-empty text")
+        # UI names are quoted with ASCII double quotes; an odd count means a quote was swallowed on the way in.
+        texts = [value] if isinstance(value, str) else [
+            text for item in value for text in (item.values() if isinstance(item, dict) else [item])
+        ]
+        for text in texts:
+            require(text.count('"') % 2 == 0, f"Instruction {code!r} field {key!r} has an unpaired double quote: {text[:60]!r}")
 
 
 def validate_changelog_shapes(changelogs: dict[str, dict[str, object]]) -> None:
@@ -220,6 +285,8 @@ def load_languages(
     validate_key_parity(raw_languages, "README")
     validate_key_parity(raw_changelogs, "changelog")
     validate_collection_shapes(raw_languages, "README")
+    for code in LANGUAGE_CODES:
+        validate_instruction_language(code, raw_languages[code])
     validate_collection_shapes(raw_changelogs, "changelog")
     validate_changelog_shapes(raw_changelogs)
 
@@ -287,6 +354,22 @@ def build_language_list(
                 f"- {markdown_link(label, f'{repo_url}/blob/master/.readme/README-{code}.md')}"
             )
     return "\n".join(lines)
+
+
+def instruction_faq(items: list[dict[str, str]]) -> str:
+    return "\n\n".join(f"**{item['q']}**\n\n{item['a']}" for item in items)
+
+
+def build_instruction_values(code: str, languages: dict[str, dict[str, object]]) -> dict[str, object]:
+    """Only instruction_* keys reach the instruction template, so it cannot borrow README copy."""
+    values = {key: value for key, value in languages[code].items() if key.startswith(INSTRUCTION_KEY_PREFIX)}
+    for key in INSTRUCTION_LIST_KEYS:
+        if key in values:
+            render = numbered_list if key == "instruction_start_steps" else bullet_list
+            values[f"placeholder_{key}"] = render(values[key])
+    if INSTRUCTION_FAQ_KEY in values:
+        values[f"placeholder_{INSTRUCTION_FAQ_KEY}"] = instruction_faq(values[INSTRUCTION_FAQ_KEY])
+    return values
 
 
 def build_readme_values(
@@ -362,6 +445,7 @@ def build_artifacts(root: Path) -> dict[Path, str]:
     languages, changelogs = load_languages(root)
     readme_template = load_template(root / ".readme/template_readme.md")
     changelog_template = load_template(root / ".changelog/template_changelog.md")
+    instruction_template = load_template(root / ".readme/template_plugin_instruction.md")
 
     artifacts: dict[Path, str] = {}
     for code in LANGUAGE_CODES:
@@ -384,7 +468,15 @@ def build_artifacts(root: Path) -> dict[Path, str]:
         if code == LANGUAGE_CODE_DEFAULT:
             artifacts[Path("app/src/main/assets/doc/CHANGELOG.md")] = changelog_output
 
-    require(len(artifacts) == 25, f"Generated artifact inventory drift: {len(artifacts)}")
+        instruction_output = render_template(
+            instruction_template,
+            build_instruction_values(code, languages),
+        ).rstrip() + "\n"
+        artifacts[Path(f"app/src/main/res/{ANDROID_INSTRUCTION_DIRECTORIES[code]}/plugin_instruction.md")] = instruction_output
+        if code == ANDROID_INSTRUCTION_DEFAULT_LANGUAGE:
+            artifacts[Path("app/src/main/res/raw/plugin_instruction.md")] = instruction_output
+
+    require(len(artifacts) == 36, f"Generated artifact inventory drift: {len(artifacts)}")
     return artifacts
 
 
@@ -403,6 +495,11 @@ def generated_inventory(root: Path) -> set[Path]:
         )
     if (root / "README.md").is_file():
         inventory.add(Path("README.md"))
+    inventory.update(
+        path.relative_to(root)
+        for path in (root / "app/src/main/res").glob("raw*/plugin_instruction.md")
+        if path.is_file()
+    )
     return inventory
 
 
@@ -434,7 +531,7 @@ def write_or_check(root: Path, check: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate the 10-language README and changelog set")
+    parser = argparse.ArgumentParser(description="Generate the 10-language README, changelog and plugin-center instruction set")
     parser.add_argument("--check", action="store_true", help="Fail if generated Markdown has drifted")
     parser.add_argument(
         "--root",

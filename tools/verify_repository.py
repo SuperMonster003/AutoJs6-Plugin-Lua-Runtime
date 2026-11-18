@@ -525,7 +525,7 @@ def verify_localization_workflow() -> None:
             "validate_no_fullwidth_symbols",
             "validate_localized_resources",
             "PLACEHOLDER_MARKERS",
-            "len(artifacts) == 25",
+            "len(artifacts) == 36",
             "actual_inventory == expected_inventory",
             "Generated content drift:",
             "MARKDOWN_OK",
@@ -555,7 +555,7 @@ def verify_localization_workflow() -> None:
     require(completed.returncode == 0, f"Family Markdown check failed: {detail}")
     require(
         completed.stdout.strip()
-        == "MARKDOWN_OK languages=10 artifacts=25 mode=check",
+        == "MARKDOWN_OK languages=10 artifacts=36 mode=check",
         "Family Markdown success receipt drift",
     )
 

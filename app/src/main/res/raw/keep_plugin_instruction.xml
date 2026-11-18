@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The host reads the Plugin Center instruction by name across packages (getIdentifier("plugin_instruction", "raw", ...)), so release resource shrinking must keep it. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/plugin_instruction" />

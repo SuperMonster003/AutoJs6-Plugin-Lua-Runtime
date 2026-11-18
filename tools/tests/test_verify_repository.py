@@ -162,12 +162,18 @@ class LocalizationWorkflowTest(unittest.TestCase):
         "app/src/main/res/values-ko/strings.xml",
         "app/src/main/res/values-ru/strings.xml",
         "app/src/main/res/values-ar/strings.xml",
+        "app/src/main/res/raw/plugin_instruction.md",
     )
     DIRECTORIES = (
         ".python",
         ".readme",
         ".changelog",
         "app/src/main/assets/doc",
+        # Plugin Center instruction outputs; the res/raw directory also holds unrelated keep rules.
+        *(
+            f"app/src/main/res/raw-{qualifier}"
+            for qualifier in ("zh", "zh-rHK", "zh-rTW", "en", "fr", "es", "ja", "ko", "ru", "ar")
+        ),
     )
 
     def copy_workflow(self, root: Path) -> None:

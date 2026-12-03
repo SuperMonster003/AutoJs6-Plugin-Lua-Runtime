@@ -1,5 +1,7 @@
 # Lua 运行时插件 Roadmap — R5 阶段 (功能优先)
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 > 本文件承接 [`ROADMAP-R4.md`](ROADMAP-R4.md) 中已完成的 R4 阶段.
 > 勾选仅表示对应源码, 测试或静态证据已存在并可复核, 不代表设备, 签名或
 > 发布层面的验收. 每一项均给出"完成判据".
@@ -112,6 +114,8 @@ Provider 冒烟为 1/1. 冒烟覆盖同一文件跨执行持久化、不同文�
 
 ## R5-D — 需宿主协议演进的能力 (protocol 1.1 协同, 单方无法关闭)
 
+> 本项目已于 2026-12 停止维护, 以下内容没有实施.
+
 - [ ] **结果模型 V2 落地** (`docs/result-model-v2.md`).
   完成判据: protocol 1.1 + `result.model.v2` 双重协商在宿主与 Provider 两侧
   落地; 有界 LuaValue tree 与 ordered returns 各配 JVM/native 测试;
@@ -129,10 +133,14 @@ Provider 冒烟为 1/1. 冒烟覆盖同一文件跨执行持久化、不同文�
   remote 并创建 annotated tag (候选 `v0.1.0-rc.N` 系列), 禁止移动或复用.
   完成判据: remote 与 tag 存在且指向经过完整门禁的干净 revision;
   tag 规则与政策文档一致.
+  - 2026-12-03: remote 已配置为 GitHub 公开仓库, 已推送的 tag 是 `v0.1.2-rc.2`
+    与 `v0.1.3-rc.2`, 不是本项计划的 `v0.1.0-rc.N` 系列; 本项保持未勾选.
 - [ ] **GitHub Release 正式发布**. 以 `docs/release-v0.1.0-rc.2-draft.md`
   为底稿, 附三制品 SHA-256, 最低宿主版本 5276 声明与已知限制.
   完成判据: Release 页面内容与草稿一致; 移除 `DRAFT — DO NOT PUBLISH`
   阻止标记的动作由人工显式确认执行, 不由自动化代做.
+  - 2026-12-03: GitHub 上已有 pre-release 0.1.2-rc.2 (2026-09-20) 与
+    0.1.3-rc.2 (2026-11-04), 没有非 pre-release 的正式发布; 本项保持未勾选.
 
 ## R5-F — ARM64 16 KiB 真机补充验证 (自愿项, 非发布门禁)
 

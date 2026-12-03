@@ -603,7 +603,7 @@ def verify_localization_workflow() -> None:
         (
             "English [en] # current",
             *(f"README-{code}.md" for code in language_codes if code != "en"),
-            "the active R5 plan in [ROADMAP-R5.md]",
+            "and R5 in [ROADMAP-R5.md]",
         ),
         "Generated English README",
     )
@@ -1140,7 +1140,7 @@ def verify_input_workflows() -> None:
     require_tokens(
         readme,
         (
-            "The current signed-packaging candidate belongs to clean plugin revision",
+            "signed-packaging candidate belongs to clean plugin revision",
             "a0ae189ac8cba042848412a671c91b0b8a7c44e1",
             "93f72bc7d38a975b939e97e9e8a47873fc43a1419290cda07f0b803d27c85dfd",
             "device/runtime verification deliberately",

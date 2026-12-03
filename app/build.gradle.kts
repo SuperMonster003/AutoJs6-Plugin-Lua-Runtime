@@ -268,9 +268,9 @@ tasks.register("verifyReleasePreconditions") {
     doLast {
         check(
             versionProperties.getProperty("VERSION_NAME")
-                .matches(Regex("^[0-9]+\\.[0-9]+\\.[0-9]+-rc\\.[0-9]+$")),
+                .matches(Regex("^[0-9]+\\.[0-9]+\\.[0-9]+(-rc\\.[0-9]+)?$")),
         ) {
-            "Release candidates require a version name such as 0.1.0-rc.1"
+            "Release builds require a version name such as 0.1.4 or 0.1.0-rc.1"
         }
         if (releaseSigningMaterial == null) {
             logger.lifecycle(

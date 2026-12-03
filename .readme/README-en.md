@@ -285,6 +285,13 @@ Runtime boundaries: [`docs/native-execution-core.md`](docs/native-execution-core
 
 ******
 
+# v0.1.4
+
+###### 2026/12/03
+
+* `Improvement` Added instructions shown in Plugin Center in five parts: getting started, main features, using it in scripts, requirements and FAQ
+* `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 # v0.1.3
 
 ###### 2026/10/05
@@ -298,14 +305,6 @@ Runtime boundaries: [`docs/native-execution-core.md`](docs/native-execution-core
 
 * `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
 * `Improvement` Raise compileSdk and targetSdk to 37 (Android 17); the plugin's behavior does not depend on the new target
-
-# v0.1.1
-
-###### 2026/09/11
-
-* `Improvement` Build verification of 16 KB page alignment for 64-bit native libraries, including manifest contract checks and JSON reports
-* `Improvement` Add protected host activation, accurate installed-package metadata and signed release collection; standardize localized resources and read-only documentation checks
-* `Improvement` Extend native ABI packaging and plugin metadata to arm64-v8a, armeabi-v7a, x86 and x86_64, with matching universal and per-ABI APKs
 
 ##### For more releases
 

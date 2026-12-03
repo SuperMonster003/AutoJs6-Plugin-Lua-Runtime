@@ -5,6 +5,13 @@
   "changelog_label_improvement": "개선",
   "changelog_label_dependency": "의존성",
   "$data": {
+    "v0.1.4": {
+      "released_date": "2026/12/03",
+      "improvement": [
+        "플러그인 센터에 사용 설명을 추가함 (시작하기, 주요 기능, 스크립트에서 사용하기, 요구 사항, 자주 묻는 질문의 다섯 부분)",
+        "autojs6.com으로 연결되던 링크를 GitHub 주소로 변경함 (해당 도메인은 2027년 3월에 만료됨)"
+      ]
+    },
     "v0.1.3": {
       "released_date": "2026/10/05",
       "improvement": [

@@ -5,6 +5,13 @@
   "changelog_label_improvement": "Amélioration",
   "changelog_label_dependency": "Dépendance",
   "$data": {
+    "v0.1.4": {
+      "released_date": "2026/12/03",
+      "improvement": [
+        "Ajout d'instructions affichées dans le Centre des plugins en cinq parties: prise en main, fonctionnalités principales, utilisation dans les scripts, prérequis et questions fréquentes",
+        "Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)"
+      ]
+    },
     "v0.1.3": {
       "released_date": "2026/10/05",
       "improvement": [

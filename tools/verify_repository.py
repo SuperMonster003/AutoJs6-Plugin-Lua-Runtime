@@ -966,7 +966,7 @@ def verify_input_workflows() -> None:
             '"autojs.lua.release.signingStoreFile"',
             '"External release signing paths must be absolute"',
             'tasks.register("verifyReleasePreconditions")',
-            '"Release candidates require a version name such as 0.1.0-rc.1"',
+            '"Release builds require a version name such as 0.1.4 or 0.1.0-rc.1"',
             '"providerRelease is unsigned; use tools/build_runnable_provider.ps1',
             'val releaseArtifactTaskNames = setOf(',
             '"packageProviderReleaseUniversalApk"',

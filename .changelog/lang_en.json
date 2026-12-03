@@ -5,6 +5,13 @@
   "changelog_label_improvement": "Improvement",
   "changelog_label_dependency": "Dependency",
   "$data": {
+    "v0.1.4": {
+      "released_date": "2026/12/03",
+      "improvement": [
+        "Added instructions shown in Plugin Center in five parts: getting started, main features, using it in scripts, requirements and FAQ",
+        "Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)"
+      ]
+    },
     "v0.1.3": {
       "released_date": "2026/10/05",
       "improvement": [

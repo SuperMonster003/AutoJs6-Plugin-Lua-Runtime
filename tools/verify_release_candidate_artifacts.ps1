@@ -140,8 +140,8 @@ $versionName = [string]$versionProperties.VERSION_NAME
 if ($versionCode -le 0 -or [Math]::Abs($versionCode - $commitCount) -gt 10) {
     throw "VERSION_BUILD must stay within 10 of the positive commit count: version=$versionCode commits=$commitCount"
 }
-if ($versionName -notmatch '^\d+\.\d+\.\d+-rc\.\d+$') {
-    throw "Release-candidate VERSION_NAME is invalid: $versionName"
+if ($versionName -notmatch '^\d+\.\d+\.\d+(-rc\.\d+)?$') {
+    throw "Release VERSION_NAME is invalid: $versionName"
 }
 $invocationStarted = [DateTimeOffset]::Parse(
     $InvocationStartedAtUtc,

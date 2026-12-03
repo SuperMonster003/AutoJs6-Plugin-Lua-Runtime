@@ -72,4 +72,4 @@ print(helper.greet("AutoJs6"))
 
 استدعى السكربت ميزة من AutoJs6 لم تُمنح لهذا التشغيل. فمثلا لا تتوفر `autojs.storage` إلا عند تشغيل ملف `.lua` محفوظ.
 
-جميع دوال الوحدة `autojs` في [وثائق AutoJs6 > Lua Runtime](https://docs.autojs6.com/#/luaRuntime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
+جميع دوال الوحدة `autojs` في [وثائق AutoJs6 > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).

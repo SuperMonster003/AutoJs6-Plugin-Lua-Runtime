@@ -125,5 +125,5 @@
       "a": "スクリプトが, この実行で許可されていない AutoJs6 の機能を呼び出しました. たとえば `autojs.storage` は, 保存済みの `.lua` ファイルを実行したときだけ使えます."
     }
   ],
-  "instruction_p_more": "`autojs` モジュールのすべての関数は [AutoJs6 ドキュメント > Lua Runtime](https://docs.autojs6.com/#/luaRuntime) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
+  "instruction_p_more": "`autojs` モジュールのすべての関数は [AutoJs6 ドキュメント > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
 }

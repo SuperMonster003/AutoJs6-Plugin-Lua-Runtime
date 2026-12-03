@@ -72,4 +72,4 @@ print(helper.greet("AutoJs6"))
 
 스크립트가 이번 실행에 허용되지 않은 AutoJs6 기능을 호출했습니다. 예를 들어 `autojs.storage`는 저장된 `.lua` 파일을 실행할 때만 사용할 수 있습니다.
 
-`autojs` 모듈의 모든 함수는 [AutoJs6 문서 > Lua Runtime](https://docs.autojs6.com/#/luaRuntime)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime)에서 확인하세요.
+`autojs` 모듈의 모든 함수는 [AutoJs6 문서 > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime)에서 확인하세요.

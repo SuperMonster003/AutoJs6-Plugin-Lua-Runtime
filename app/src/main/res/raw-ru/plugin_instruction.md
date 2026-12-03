@@ -72,4 +72,4 @@ print(helper.greet("AutoJs6"))
 
 Скрипт вызвал функцию AutoJs6, которая не была предоставлена этому запуску. Например, `autojs.storage` доступен только при запуске сохранённого файла `.lua`.
 
-Все функции модуля `autojs` описаны в [документации AutoJs6 > Lua Runtime](https://docs.autojs6.com/#/luaRuntime), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
+Все функции модуля `autojs` описаны в [документации AutoJs6 > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).

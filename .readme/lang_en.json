@@ -125,5 +125,5 @@
       "a": "The script called an AutoJs6 feature that this run was not granted. `autojs.storage`, for one, is only available when a saved `.lua` file is run."
     }
   ],
-  "instruction_p_more": "See [AutoJs6 documentation > Lua Runtime](https://docs.autojs6.com/#/luaRuntime) for every function of the `autojs` module, and the [project homepage]({{ repo_url }}) for more information."
+  "instruction_p_more": "See [AutoJs6 documentation > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime) for every function of the `autojs` module, and the [project homepage]({{ repo_url }}) for more information."
 }

@@ -72,4 +72,4 @@ These functions are turned off on purpose and cannot be used. See the notes abov
 
 The script called an AutoJs6 feature that this run was not granted. `autojs.storage`, for one, is only available when a saved `.lua` file is run.
 
-See [AutoJs6 documentation > Lua Runtime](https://docs.autojs6.com/#/luaRuntime) for every function of the `autojs` module, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime) for more information.
+See [AutoJs6 documentation > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime) for every function of the `autojs` module, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime) for more information.

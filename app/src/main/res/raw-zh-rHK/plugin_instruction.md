@@ -72,4 +72,4 @@ print(helper.greet("AutoJs6"))
 
 腳本調用了本次運行沒有獲得的 AutoJs6 功能. 其中 `autojs.storage` 只在運行已保存的 `.lua` 文件時可用.
 
-`autojs` 模組的全部函數見 [AutoJs6 文檔 > Lua 運行時 (Lua Runtime)](https://docs.autojs6.com/#/luaRuntime), 其他信息見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
+`autojs` 模組的全部函數見 [AutoJs6 文檔 > Lua 運行時 (Lua Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime), 其他信息見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).

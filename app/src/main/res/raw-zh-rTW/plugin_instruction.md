@@ -72,4 +72,4 @@ print(helper.greet("AutoJs6"))
 
 指令碼呼叫了本次執行沒有取得的 AutoJs6 功能. 其中 `autojs.storage` 只在執行已儲存的 `.lua` 檔案時可用.
 
-`autojs` 模組的全部函式見 [AutoJs6 文件 > Lua 執行階段 (Lua Runtime)](https://docs.autojs6.com/#/luaRuntime), 其他資訊見 [專案首頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
+`autojs` 模組的全部函式見 [AutoJs6 文件 > Lua 執行階段 (Lua Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime), 其他資訊見 [專案首頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).

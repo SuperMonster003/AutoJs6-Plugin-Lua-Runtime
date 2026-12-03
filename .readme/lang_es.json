@@ -125,5 +125,5 @@
       "a": "El script llamó a una función de AutoJs6 que no se concedió a esta ejecución. `autojs.storage`, por ejemplo, solo está disponible al ejecutar un archivo `.lua` guardado."
     }
   ],
-  "instruction_p_more": "Todas las funciones del módulo `autojs` están en [Documentación de AutoJs6 > Lua Runtime](https://docs.autojs6.com/#/luaRuntime); más información en la [página del proyecto]({{ repo_url }})."
+  "instruction_p_more": "Todas las funciones del módulo `autojs` están en [Documentación de AutoJs6 > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime); más información en la [página del proyecto]({{ repo_url }})."
 }

@@ -72,4 +72,4 @@ Estas funciones están desactivadas a propósito y no se pueden usar. Vea las no
 
 El script llamó a una función de AutoJs6 que no se concedió a esta ejecución. `autojs.storage`, por ejemplo, solo está disponible al ejecutar un archivo `.lua` guardado.
 
-Todas las funciones del módulo `autojs` están en [Documentación de AutoJs6 > Lua Runtime](https://docs.autojs6.com/#/luaRuntime); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
+Todas las funciones del módulo `autojs` están en [Documentación de AutoJs6 > Lua Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/luaRuntime); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Lua-Runtime).
